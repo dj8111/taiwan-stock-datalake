@@ -1,23 +1,23 @@
-name: Daily TWSE & TPEx Ingest
+name: Daily TWSE, TPEx & TAIFEX Ingest
 
 on:
   schedule:
-    # 台灣時間週一至週五 16:30 CST (UTC 08:30) - 收盤及三大法人初期數據
+    # 台灣時間週一至週五 16:30 CST (UTC 08:30) - 收盤與三大法人數據
     - cron: '30 8 * * 1-5'
-    # 台灣時間週一至週五 21:30 CST (UTC 13:30) - 晚間全量覆蓋 (含融資融券、借券餘額)
+    # 台灣時間週一至週五 21:30 CST (UTC 13:30) - 盤後補充與夜間更新 (含內容去重)
     - cron: '30 13 * * 1-5'
   workflow_dispatch:
     inputs:
       target_date:
-        description: '手動指定擷取日期 (格式 YYYYMMDD，留空則為當日)'
+        description: '手動指定抓取日期 (格式 YYYYMMDD，留空則為當日)'
         required: false
         default: ''
       sources:
-        description: '指定資料源 (twse, tpex 或 twse,tpex)'
+        description: '指定資料源 (twse, tpex, taifex 或 twse,tpex,taifex)'
         required: false
-        default: 'twse,tpex'
+        default: 'twse,tpex,taifex'
       limit:
-        description: '端點限制數量 (測試用，如填入 5)'
+        description: '端點限制數量 (測試用，例如填寫 5)'
         required: false
         default: ''
 
@@ -44,7 +44,7 @@ jobs:
 
       - name: Run Market Data Ingestion
         run: |
-          CMD="python scripts/fetch_twse_tpex.py --sources '${{ github.event.inputs.sources || 'twse,tpex' }}'"
+          CMD="python scripts/fetch_twse_tpex.py --sources '${{ github.event.inputs.sources || 'twse,tpex,taifex' }}'"
           if [ -n "${{ github.event.inputs.target_date }}" ]; then
             CMD="$CMD --date ${{ github.event.inputs.target_date }}"
           fi
@@ -62,12 +62,11 @@ jobs:
         run: |
           git config --local user.name "datalake-bot"
           git config --local user.email "bot@users.noreply.github.com"
-          git add data/twse/ data/tpex/ data/tdcc/ manifests/
+          git add data/twse/ data/tpex/ data/taifex/ data/tdcc/ manifests/
           if git diff --staged --quiet; then
             echo "No changes to commit (market may be closed or data already up-to-date)."
           else
-            git commit -m "chore(data): auto-update TWSE/TPEx datasets for $(date +'%Y-%m-%d')"
+            git commit -m "chore(data): auto-update TWSE/TPEx/TAIFEX datasets for $(date +'%Y-%m-%d')"
             git pull --rebase origin main || true
             git push
           fi
-

@@ -2594,5 +2594,952 @@
       "source_name": "臺灣集中保管結算所",
       "description": "集保結算所公佈之無償配股(除權股票股利)、有償認股(現金增資)、初次上市櫃(IPO)、減資/轉換等有價證券帳簿劃撥交付發放日程"
     }
+  },
+  "taifex": {
+    "CCP_CMLists": {
+      "name": "店頭集中結算會員名冊",
+      "path": "/CCP_CMLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "店頭集中結算會員名冊"
+    },
+    "productsExemptedAH": {
+      "name": "盤後交易時段指定豁免及非豁免代為沖銷商品",
+      "path": "/productsExemptedAH",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "盤後交易時段指定豁免及非豁免代為沖銷商品"
+    },
+    "SSFAdjustedInfo": {
+      "name": "股票期貨/選擇權調整型契約資訊內容",
+      "path": "/SSFAdjustedInfo",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票期貨/選擇權調整型契約資訊內容"
+    },
+    "SSFRefferedOpeningPriceAh": {
+      "name": "股票期貨調整開盤參考價(盤後交易時段)",
+      "path": "/SSFRefferedOpeningPriceAh",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票期貨調整開盤參考價(盤後交易時段)"
+    },
+    "SSFRefferedOpeningPrice": {
+      "name": "股票期貨/選擇權調整開盤參考價",
+      "path": "/SSFRefferedOpeningPrice",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票期貨/選擇權調整開盤參考價（期貨交易所）"
+    },
+    "ContractAdj": {
+      "name": "股票期貨/選擇權契約調整一覽事項",
+      "path": "/ContractAdj",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票期貨/選擇權契約調整一覽事項（期貨交易所）"
+    },
+    "DailyMarketReportFut": {
+      "name": "期貨每日交易行情",
+      "path": "/DailyMarketReportFut",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨每日交易行情"
+    },
+    "DailyMarketReportOpt": {
+      "name": "選擇權每日交易行情",
+      "path": "/DailyMarketReportOpt",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "選擇權每日交易行情"
+    },
+    "DailyOptionsDelta": {
+      "name": "選擇權每日Delta值",
+      "path": "/DailyOptionsDelta",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "選擇權每日Delta值"
+    },
+    "PutCallRatio": {
+      "name": "臺指選擇權Put/Call比",
+      "path": "/PutCallRatio",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "臺指選擇權Put/Call比"
+    },
+    "BlockTradeContinuousMatchingSingleOrder": {
+      "name": "鉅額交易逐筆撮合之單式委託成交",
+      "path": "/BlockTradeContinuousMatchingSingleOrder",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易逐筆撮合之單式委託成交"
+    },
+    "BlockTradeContinuousMatchingCombinationOrder": {
+      "name": "鉅額交易逐筆撮合之組合式委託成交",
+      "path": "/BlockTradeContinuousMatchingCombinationOrder",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易逐筆撮合之組合式委託成交"
+    },
+    "BlockTradeNegotiation": {
+      "name": "鉅額交易議價申報成交",
+      "path": "/BlockTradeNegotiation",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易議價申報成交"
+    },
+    "BlockTrade": {
+      "name": "鉅額交易各商品成交資訊",
+      "path": "/BlockTrade",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易各商品成交資訊"
+    },
+    "MarketDataOfMajorInstitutionalTradersGeneralBytheDate": {
+      "name": "三大法人-總表-依日期",
+      "path": "/MarketDataOfMajorInstitutionalTradersGeneralBytheDate",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-總表-依日期"
+    },
+    "MarketDataOfMajorInstitutionalTradersGeneralBytheWeek": {
+      "name": "三大法人-總表-依週別",
+      "path": "/MarketDataOfMajorInstitutionalTradersGeneralBytheWeek",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-總表-依週別"
+    },
+    "MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheDate": {
+      "name": "三大法人-區分期貨與選擇權二類-依日期",
+      "path": "/MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheDate",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-區分期貨與選擇權二類-依日期"
+    },
+    "MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheWeek": {
+      "name": "三大法人-區分期貨與選擇權二類-依週別",
+      "path": "/MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheWeek",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-區分期貨與選擇權二類-依週別"
+    },
+    "MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate": {
+      "name": "三大法人-區分各期貨契約-依日期",
+      "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-區分各期貨契約-依日期"
+    },
+    "MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheWeek": {
+      "name": "三大法人-區分各期貨契約-依週別",
+      "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheWeek",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-區分各期貨契約-依週別"
+    },
+    "MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheDate": {
+      "name": "三大法人-區分各選擇權契約-依日期",
+      "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheDate",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-區分各選擇權契約-依日期"
+    },
+    "MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheWeek": {
+      "name": "三大法人-區分各選擇權契約-依週別",
+      "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheWeek",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-區分各選擇權契約-依週別"
+    },
+    "MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheDate": {
+      "name": "三大法人-選擇權買賣權分計-依日期",
+      "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheDate",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-選擇權買賣權分計-依日期"
+    },
+    "MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheWeek": {
+      "name": "三大法人-選擇權買賣權分計-依週別",
+      "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheWeek",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "三大法人-選擇權買賣權分計-依週別"
+    },
+    "OpenInterestOfLargeTradersFutures": {
+      "name": "期貨大額交易人未沖銷部位資料",
+      "path": "/OpenInterestOfLargeTradersFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨大額交易人未沖銷部位資料"
+    },
+    "OpenInterestOfLargeTradersOptions": {
+      "name": "選擇權大額交易人未沖銷部位資料",
+      "path": "/OpenInterestOfLargeTradersOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "選擇權大額交易人未沖銷部位資料"
+    },
+    "DailyForeignExchangeRates": {
+      "name": "每日外幣參考匯率",
+      "path": "/DailyForeignExchangeRates",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日外幣參考匯率"
+    },
+    "TotalMarketPositionLimitForSingleStockFuturesAndEquityOptions": {
+      "name": "個股類全市場部位限制",
+      "path": "/TotalMarketPositionLimitForSingleStockFuturesAndEquityOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "個股類全市場部位限制"
+    },
+    "SingleStockFuturesContractReferredOpeningPrice": {
+      "name": "股票期貨契約調整開盤參考價",
+      "path": "/SingleStockFuturesContractReferredOpeningPrice",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票期貨契約調整開盤參考價"
+    },
+    "FuturesAndOptionsFeeSchedule": {
+      "name": "期交所期貨暨選擇權商品相關費用表",
+      "path": "/FuturesAndOptionsFeeSchedule",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期交所期貨暨選擇權商品相關費用表"
+    },
+    "FinalSettlementPrice": {
+      "name": "最後結算價",
+      "path": "/FinalSettlementPrice",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價"
+    },
+    "SettledPositionsOfContractsOnExpirationDate": {
+      "name": "到期契約履約交割",
+      "path": "/SettledPositionsOfContractsOnExpirationDate",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割"
+    },
+    "IndexFuturesAndOptionsMargining": {
+      "name": "保證金一覽表-股價指數類",
+      "path": "/IndexFuturesAndOptionsMargining",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保證金一覽表-股價指數類"
+    },
+    "InterestRateFuturesMargining": {
+      "name": "保證金一覽表-利率類",
+      "path": "/InterestRateFuturesMargining",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保證金一覽表-利率類"
+    },
+    "GoldFuturesAndOptionsMargining": {
+      "name": "保證金一覽表-商品類",
+      "path": "/GoldFuturesAndOptionsMargining",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保證金一覽表-商品類"
+    },
+    "SingleStockFuturesMargining": {
+      "name": "保證金一覽表-股票類",
+      "path": "/SingleStockFuturesMargining",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保證金一覽表-股票類"
+    },
+    "SingleStockFuturesETFMargining": {
+      "name": "保證金一覽表-股票類(ETF)",
+      "path": "/SingleStockFuturesETFMargining",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保證金一覽表-股票類(ETF)"
+    },
+    "AcceptableCollateralGovernmentBonds": {
+      "name": "有價證券保證金之可抵繳標的-公債",
+      "path": "/AcceptableCollateralGovernmentBonds",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "有價證券保證金之可抵繳標的-公債"
+    },
+    "AcceptableCollateralInternationalBonds": {
+      "name": "有價證券保證金之可抵繳標的-國際債",
+      "path": "/AcceptableCollateralInternationalBonds",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "有價證券保證金之可抵繳標的-國際債"
+    },
+    "AcceptableCollateralStock": {
+      "name": "有價證券保證金之可抵繳標的-股票(含ETF)",
+      "path": "/AcceptableCollateralStock",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "有價證券保證金之可抵繳標的-股票(含ETF)"
+    },
+    "NetValuePerShareStatement": {
+      "name": "期貨商每股淨值明細表",
+      "path": "/NetValuePerShareStatement",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商每股淨值明細表"
+    },
+    "AccumulatedIncomeStatementBeforeTaxStatement": {
+      "name": "期貨商稅前累計損益明細表",
+      "path": "/AccumulatedIncomeStatementBeforeTaxStatement",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商稅前累計損益明細表"
+    },
+    "Daily_FUT": {
+      "name": "期貨商交易量日報表－期貨",
+      "path": "/Daily_FUT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量日報表－期貨"
+    },
+    "Weekly_FUT": {
+      "name": "期貨商交易量週報表－期貨",
+      "path": "/Weekly_FUT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量週報表－期貨"
+    },
+    "Monthly_FUT": {
+      "name": "期貨商交易量月報表－期貨",
+      "path": "/Monthly_FUT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量月報表－期貨"
+    },
+    "Yearly_FUT": {
+      "name": "期貨商交易量年報表－期貨",
+      "path": "/Yearly_FUT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量年報表－期貨"
+    },
+    "Daily_OPT": {
+      "name": "期貨商交易量日報表－選擇權",
+      "path": "/Daily_OPT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量日報表－選擇權"
+    },
+    "Weekly_OPT": {
+      "name": "期貨商交易量週報表－選擇權",
+      "path": "/Weekly_OPT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量週報表－選擇權"
+    },
+    "Monthly_OPT": {
+      "name": "期貨商交易量月報表－選擇權",
+      "path": "/Monthly_OPT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量月報表－選擇權"
+    },
+    "Yearly_OPT": {
+      "name": "期貨商交易量年報表－選擇權",
+      "path": "/Yearly_OPT",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量年報表－選擇權"
+    },
+    "CustodianBankLists": {
+      "name": "保管銀行名冊",
+      "path": "/CustodianBankLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保管銀行名冊"
+    },
+    "CMLists": {
+      "name": "結算會員名冊",
+      "path": "/CMLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "結算會員名冊"
+    },
+    "ClearingBankLists": {
+      "name": "結算銀行名冊",
+      "path": "/ClearingBankLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "結算銀行名冊"
+    },
+    "FCMLists": {
+      "name": "期貨商總公司名冊",
+      "path": "/FCMLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商總公司名冊"
+    },
+    "FCMBranchLists": {
+      "name": "期貨商分公司名冊",
+      "path": "/FCMBranchLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商分公司名冊"
+    },
+    "Daily_OPT_W": {
+      "name": "期貨商交易量週到期選擇權日報表",
+      "path": "/Daily_OPT_W",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商交易量週到期選擇權日報表"
+    },
+    "PositionLimitNonEquity": {
+      "name": "交易人部位限制-非個股類",
+      "path": "/PositionLimitNonEquity",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "交易人部位限制-非個股類"
+    },
+    "PositionLimitEquity": {
+      "name": "交易人部位限制-個股類",
+      "path": "/PositionLimitEquity",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "交易人部位限制-個股類"
+    },
+    "TimeAndSalesData": {
+      "name": "每日期貨每筆成交資料",
+      "path": "/TimeAndSalesData",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日期貨每筆成交資料"
+    },
+    "DailyVolumeReportOnCalendarSpreadOrders": {
+      "name": "每日期貨價差委託成交概況表",
+      "path": "/DailyVolumeReportOnCalendarSpreadOrders",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日期貨價差委託成交概況表"
+    },
+    "TimeAndSalesDataOnCalendarSpreadOrders": {
+      "name": "每日期貨價差每筆成交資料",
+      "path": "/TimeAndSalesDataOnCalendarSpreadOrders",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日期貨價差每筆成交資料"
+    },
+    "OptionsTimeAndSalesData": {
+      "name": "每日選擇權每筆成交資料",
+      "path": "/OptionsTimeAndSalesData",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日選擇權每筆成交資料"
+    },
+    "MarketMakerListsFut": {
+      "name": "期貨商品造市者清單",
+      "path": "/MarketMakerListsFut",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨商品造市者清單"
+    },
+    "MarketMakerListsOpt": {
+      "name": "選擇權商品造市者清單",
+      "path": "/MarketMakerListsOpt",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "選擇權商品造市者清單"
+    },
+    "AnnualTradingVolume": {
+      "name": "各商品年成交量統計表",
+      "path": "/AnnualTradingVolume",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "各商品年成交量統計表"
+    },
+    "SSFLists": {
+      "name": "股票期貨交易標的",
+      "path": "/SSFLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票期貨交易標的"
+    },
+    "SSOLists": {
+      "name": "股票選擇權交易標的",
+      "path": "/SSOLists",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股票選擇權交易標的"
+    },
+    "BTContinuousMatchingSingleOrderFutures": {
+      "name": "鉅額交易逐筆撮合之單式委託成交-期貨商品",
+      "path": "/BTContinuousMatchingSingleOrderFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易逐筆撮合之單式委託成交-期貨商品"
+    },
+    "BTContinuousMatchingSingleOrderOptions": {
+      "name": "鉅額交易逐筆撮合之單式委託成交-選擇權商品",
+      "path": "/BTContinuousMatchingSingleOrderOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易逐筆撮合之單式委託成交-選擇權商品"
+    },
+    "BTDailyTradeInformationFutures": {
+      "name": "鉅額交易各商品成交資訊-期貨商品",
+      "path": "/BTDailyTradeInformationFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易各商品成交資訊-期貨商品"
+    },
+    "BTDailyTradeInformationOptions": {
+      "name": "鉅額交易各商品成交資訊-選擇權商品",
+      "path": "/BTDailyTradeInformationOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易各商品成交資訊-選擇權商品"
+    },
+    "DailySummaryOfBlockTradeFutures": {
+      "name": "鉅額交易成交量統計-期貨商品",
+      "path": "/DailySummaryOfBlockTradeFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易成交量統計-期貨商品"
+    },
+    "DailySummaryOfBlockTradeOptions": {
+      "name": "鉅額交易成交量統計-選擇權商品",
+      "path": "/DailySummaryOfBlockTradeOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "鉅額交易成交量統計-選擇權商品"
+    },
+    "FinalSettlementPriceFutures": {
+      "name": "最後結算價-期貨商品",
+      "path": "/FinalSettlementPriceFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-期貨商品"
+    },
+    "FinalSettlementPriceOptions": {
+      "name": "最後結算價-選擇權商品",
+      "path": "/FinalSettlementPriceOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-選擇權商品"
+    },
+    "SettledPositionsFutures": {
+      "name": "到期契約履約交割-期貨商品",
+      "path": "/SettledPositionsFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-期貨商品"
+    },
+    "SettledPositionsOptions": {
+      "name": "到期契約履約交割-選擇權商品",
+      "path": "/SettledPositionsOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-選擇權商品"
+    },
+    "NetValuePerShareS": {
+      "name": "兼營期貨商每股淨值明細表",
+      "path": "/NetValuePerShareS",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "兼營期貨商每股淨值明細表"
+    },
+    "NetValuePerShareF": {
+      "name": "專營期貨商每股淨值明細表",
+      "path": "/NetValuePerShareF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "專營期貨商每股淨值明細表"
+    },
+    "NetValuePerShareR": {
+      "name": "複委託期貨商每股淨值明細表",
+      "path": "/NetValuePerShareR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "複委託期貨商每股淨值明細表"
+    },
+    "AccumulatedIncomeStateS": {
+      "name": "兼營期貨商稅前累計損益明細表",
+      "path": "/AccumulatedIncomeStateS",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "兼營期貨商稅前累計損益明細表"
+    },
+    "AccumulatedIncomeStateF": {
+      "name": "專營期貨商稅前累計損益明細表",
+      "path": "/AccumulatedIncomeStateF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "專營期貨商稅前累計損益明細表"
+    },
+    "AccumulatedIncomeStateR": {
+      "name": "複委託期貨商稅前累計損益明細表",
+      "path": "/AccumulatedIncomeStateR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "複委託期貨商稅前累計損益明細表"
+    },
+    "NetIncomeRankingS": {
+      "name": "兼營期貨商稅前損益排序表",
+      "path": "/NetIncomeRankingS",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "兼營期貨商稅前損益排序表"
+    },
+    "NetIncomeRankingF": {
+      "name": "專營期貨商稅前損益排序表",
+      "path": "/NetIncomeRankingF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "專營期貨商稅前損益排序表"
+    },
+    "NetIncomeRankingR": {
+      "name": "複委託期貨商稅前損益排序表",
+      "path": "/NetIncomeRankingR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "複委託期貨商稅前損益排序表"
+    },
+    "IncomeStatementS": {
+      "name": "兼營期貨商稅前累計損益彙總表",
+      "path": "/IncomeStatementS",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "兼營期貨商稅前累計損益彙總表"
+    },
+    "IncomeStatementF": {
+      "name": "專營期貨商稅前累計損益彙總表",
+      "path": "/IncomeStatementF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "專營期貨商稅前累計損益彙總表"
+    },
+    "IncomeStatementR": {
+      "name": "複委託期貨商稅前累計損益彙總表",
+      "path": "/IncomeStatementR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "複委託期貨商稅前累計損益彙總表"
+    },
+    "EPSBeforeTaxS": {
+      "name": "兼營期貨商每股稅前盈餘統計表",
+      "path": "/EPSBeforeTaxS",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "兼營期貨商每股稅前盈餘統計表"
+    },
+    "EPSBeforeTaxF": {
+      "name": "專營期貨商每股稅前盈餘統計表",
+      "path": "/EPSBeforeTaxF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "專營期貨商每股稅前盈餘統計表"
+    },
+    "EPSBeforeTaxR": {
+      "name": "複委託期貨商每股稅前盈餘統計表",
+      "path": "/EPSBeforeTaxR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "複委託期貨商每股稅前盈餘統計表"
+    },
+    "MarketParticipants": {
+      "name": "市場參與者統計",
+      "path": "/MarketParticipants",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "市場參與者統計"
+    },
+    "MonthlyTradingStatisticsFutures": {
+      "name": "期貨各類交易人各商品交易量統計表",
+      "path": "/MonthlyTradingStatisticsFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "期貨各類交易人各商品交易量統計表"
+    },
+    "MonthlyTradingStatisticsOptions": {
+      "name": "選擇權各類交易人各商品交易量統計表",
+      "path": "/MonthlyTradingStatisticsOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "選擇權各類交易人各商品交易量統計表"
+    },
+    "FinalSettlementPriceSSF": {
+      "name": "最後結算價-股票期貨",
+      "path": "/FinalSettlementPriceSSF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-股票期貨"
+    },
+    "FinalSettlementPriceSSO": {
+      "name": "最後結算價-股票選擇權",
+      "path": "/FinalSettlementPriceSSO",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-股票選擇權"
+    },
+    "FinalSettlementPriceIndexFutures": {
+      "name": "最後結算價-股價指數類（指數期貨）",
+      "path": "/FinalSettlementPriceIndexFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-股價指數類（指數期貨）"
+    },
+    "FinalSettlementPriceIndexOptions": {
+      "name": "最後結算價-股價指數類（指數選擇權）",
+      "path": "/FinalSettlementPriceIndexOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-股價指數類（指數選擇權）"
+    },
+    "FinalSettlementPriceIR": {
+      "name": "最後結算價-利率類",
+      "path": "/FinalSettlementPriceIR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-利率類"
+    },
+    "FinalSettlementPriceGold": {
+      "name": "最後結算價-商品類",
+      "path": "/FinalSettlementPriceGold",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-商品類"
+    },
+    "FinalSettlementPriceFx": {
+      "name": "最後結算價-匯率類",
+      "path": "/FinalSettlementPriceFx",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "最後結算價-匯率類"
+    },
+    "SettledPositionsIndexFutures": {
+      "name": "到期契約履約交割-股價指數類（指數期貨）",
+      "path": "/SettledPositionsIndexFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-股價指數類（指數期貨）"
+    },
+    "SettledPositionsIndexOptions": {
+      "name": "到期契約履約交割-股價指數類（指數選擇權）",
+      "path": "/SettledPositionsIndexOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-股價指數類（指數選擇權）"
+    },
+    "SettledPositionsSSF": {
+      "name": "到期契約履約交割-股票類（股票期貨）",
+      "path": "/SettledPositionsSSF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-股票類（股票期貨）"
+    },
+    "SettledPositionsSSO": {
+      "name": "到期契約履約交割-股票類（股票選擇權）",
+      "path": "/SettledPositionsSSO",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-股票類（股票選擇權）"
+    },
+    "SettledPositionsIR": {
+      "name": "到期契約履約交割-利率類",
+      "path": "/SettledPositionsIR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-利率類"
+    },
+    "SettledPositionsGold": {
+      "name": "到期契約履約交割-商品類",
+      "path": "/SettledPositionsGold",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-商品類"
+    },
+    "SettledPositionsFX": {
+      "name": "到期契約履約交割-匯率類",
+      "path": "/SettledPositionsFX",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-匯率類"
+    },
+    "AnnualTradingIndexFutures": {
+      "name": "商品年成交量統計-股價指數類（指數期貨）",
+      "path": "/AnnualTradingIndexFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-股價指數類（指數期貨）"
+    },
+    "AnnualTradingIndexOptions": {
+      "name": "商品年成交量統計-股價指數類（指數選擇權）",
+      "path": "/AnnualTradingIndexOptions",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-股價指數類（指數選擇權）"
+    },
+    "AnnualTradingSSF": {
+      "name": "商品年成交量統計-股票類（股票期貨）",
+      "path": "/AnnualTradingSSF",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-股票類（股票期貨）"
+    },
+    "AnnualTradingSSO": {
+      "name": "商品年成交量統計-股票類（股票選擇權）",
+      "path": "/AnnualTradingSSO",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-股票類（股票選擇權）"
+    },
+    "AnnualTradingIR": {
+      "name": "商品年成交量統計-利率類",
+      "path": "/AnnualTradingIR",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-利率類"
+    },
+    "AnnualTradingGold": {
+      "name": "商品年成交量統計-商品類",
+      "path": "/AnnualTradingGold",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-商品類"
+    },
+    "eTradeQty": {
+      "name": "每月市場電子式交易下單統計（網路與DMA下單）",
+      "path": "/eTradeQty",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每月市場電子式交易下單統計（網路與DMA下單）"
+    },
+    "STFTop10": {
+      "name": "每日股票期貨交易量前十大統計表",
+      "path": "/STFTop10",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日股票期貨交易量前十大統計表"
+    },
+    "AnnualTradingFX": {
+      "name": "商品年成交量統計-匯率類",
+      "path": "/AnnualTradingFX",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品年成交量統計-匯率類"
+    },
+    "SettledPositionsFXFutures": {
+      "name": "到期契約履約交割-匯率期貨類",
+      "path": "/SettledPositionsFXFutures",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "到期契約履約交割-匯率期貨類"
+    },
+    "FXFuturesAndOptionsMargining": {
+      "name": "保證金一覽表-匯率類",
+      "path": "/FXFuturesAndOptionsMargining",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "保證金一覽表-匯率類"
+    },
+    "AcceptableCollateralLogStock": {
+      "name": "有價證券保證金之可抵繳標的增刪紀錄",
+      "path": "/AcceptableCollateralLogStock",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "有價證券保證金之可抵繳標的增刪紀錄"
+    },
+    "va01": {
+      "name": "每日股價指數類選擇權未平倉量增減",
+      "path": "/va01",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日股價指數類選擇權未平倉量增減"
+    },
+    "va02": {
+      "name": "每日個股選擇權未平倉量增減(區分股票與ETF)",
+      "path": "/va02",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日個股選擇權未平倉量增減(區分股票與ETF)"
+    },
+    "va03": {
+      "name": "每日商品類選擇權未平倉量增減",
+      "path": "/va03",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日商品類選擇權未平倉量增減"
+    },
+    "va04": {
+      "name": "股價指數類期貨商品每月平均成交金額",
+      "path": "/va04",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股價指數類期貨商品每月平均成交金額"
+    },
+    "va05": {
+      "name": "個股期貨商品每月平均成交金額(區分股票與ETF)",
+      "path": "/va05",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "個股期貨商品每月平均成交金額(區分股票與ETF)"
+    },
+    "va06": {
+      "name": "利率期貨商品每月平均成交金額",
+      "path": "/va06",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "利率期貨商品每月平均成交金額"
+    },
+    "va07": {
+      "name": "股價指數類選擇權商品每月平均成交金額(權利金)",
+      "path": "/va07",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "股價指數類選擇權商品每月平均成交金額(權利金)"
+    },
+    "va08": {
+      "name": "個股選擇權商品每月平均成交金額(權利金-區分股票與ETF)",
+      "path": "/va08",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "個股選擇權商品每月平均成交金額(權利金-區分股票與ETF)"
+    },
+    "va09": {
+      "name": "商品類期貨每月平均成交金額",
+      "path": "/va09",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品類期貨每月平均成交金額"
+    },
+    "va10": {
+      "name": "商品類選擇權每月平均成交金額(權利金)",
+      "path": "/va10",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "商品類選擇權每月平均成交金額(權利金)"
+    },
+    "va11": {
+      "name": "匯率類期貨每月平均成交金額",
+      "path": "/va11",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "匯率類期貨每月平均成交金額"
+    },
+    "va12": {
+      "name": "每日個股期貨交易量統計表（區分股票與ETF）",
+      "path": "/va12",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每日個股期貨交易量統計表（區分股票與ETF）"
+    },
+    "va13": {
+      "name": "每月個股期貨交易量統計表（區分股票與ETF）",
+      "path": "/va13",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每月個股期貨交易量統計表（區分股票與ETF）"
+    },
+    "va14": {
+      "name": "每年個股期貨交易量統計表（區分股票與ETF）",
+      "path": "/va14",
+      "source": "taifex",
+      "source_name": "臺灣期貨交易所",
+      "description": "每年個股期貨交易量統計表（區分股票與ETF）"
+    }
   }
 }

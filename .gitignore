@@ -40,13 +40,17 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Archives generated during annual archive (local runs)
+# Archives & Logs (local runs)
 taiwan_stock_*.tar.gz
 taiwan_stock_*.tar.gz.sha256
+/archives/
+/logs/
 
-# Local temporary dumps
+# Local temporary dumps & sensitive personal files
 *.tmp
 *.log
 .cache/
 graphify-out/
-
+/定期定額明細.json
+/index.html
+/shioaji.log

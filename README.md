@@ -1,6 +1,6 @@
-# Taiwan Stock DataLake (TWSE / TPEx / TDCC)
+# Taiwan Stock DataLake (TWSE / TPEx / TAIFEX / TDCC)
 
-基於 GitHub Actions 的 Serverless 台股開放數據湖管線。自動自官方 OpenAPI (Swagger) 採集全市場盤後數據、整合同步集保戶股權分散表，並以 Apache Parquet 分區儲存，可無縫透過 DuckDB 提供給 AI Agent (MCP) 查詢與長期量化回測。
+基於 GitHub Actions 與本機 Windows 排程的台股開放數據湖管線。自動自官方 OpenAPI (Swagger) 採集全市場盤後數據（證交所、櫃買中心、期交所）、整合同步集保戶股權分散表與新股交付日程，並以 Apache Parquet 分區儲存，可無縫透過 DuckDB 提供給 AI Agent (MCP) 查詢與長期量化回測。
 
 ---
 
@@ -43,9 +43,9 @@
 taiwan-stock-datalake/
 ├── .github/
 │   └── workflows/
-│       ├── daily_market_ingest.yml    # TWSE/TPEx 每日排程 (16:30 & 21:30)
-│       ├── weekly_tdcc_ingest.yml     # TDCC 每週集保股權分散 (週五晚 & 週六晨)
-│       └── annual_archive.yml         # 每年初自動打包 Release、同步 R2 與修剪
+│       ├── daily_market_ingest.yml    # TWSE/TPEx/TAIFEX 每日排程 (16:30 & 21:30，含內容去重)
+│       ├── weekly_tdcc_ingest.yml     # TDCC 每週集保股權分散與交付日程 (週五晚 & 週六晨)
+│       └── annual_archive.yml         # 每年 1/1 自動打包 Release 與同步 R2/S3
 ├── data/
 │   ├── twse/                          # 臺灣證券交易所 (日頻)
 │   │   ├── exchangeReport_STOCK_DAY_ALL/
@@ -55,17 +55,24 @@ taiwan-stock-datalake/
 │   │   └── fund_T86/                  # 三大法人買賣超
 │   ├── tpex/                          # 證券櫃檯買賣中心 (日頻)
 │   │   └── tpex_mainboard_daily_close_quotes/
+│   ├── taifex/                        # 臺灣期貨交易所 (日頻)
+│   │   └── DailyMarketReportFut/
 │   └── tdcc/                          # 臺灣集中保管結算所 (週頻)
 │       └── share_distribution/
 │           └── 2026/
 │               ├── 20261106.parquet
 │               └── 20261106.md5
-├── manifests/                         # 每日抓取日誌狀態追蹤
+├── manifests/                         # 每日抓取日誌與內容雜湊索引
 │   └── 2026/
-│       └── 20261105.json
+│       ├── 20261105.json
+│       └── 20261201_hashes.json
 ├── scripts/
-│   ├── fetch_twse_tpex.py             # 動態 OpenAPI 爬蟲 (排除動態參數、正規化)
+│   ├── fetch_twse_tpex.py             # 動態 OpenAPI 爬蟲 (TWSE/TPEx/TAIFEX，含 SHA256 內容去重)
 │   ├── fetch_tdcc.py                  # TDCC 爬蟲 (含編碼自適應與 MD5 去重)
+│   ├── fetch_tdcc_issuance.py         # TDCC 帳簿劃撥交付日程爬蟲
+│   ├── run_daily_ingest.bat           # Windows 本機每日排程執行腳本
+│   ├── run_weekly_tdcc.bat            # Windows 本機每週 TDCC 排程執行腳本
+│   ├── run_archive_backup.bat         # Windows 本機年度封存與 R2/S3 備份腳本
 │   ├── archive_storage.py             # 打包、雜湊校驗與雲端上傳 (R2/S3)
 │   └── query_duckdb.py                # DuckDB 跨日查詢與 MCP 範例
 ├── web/
@@ -87,18 +94,27 @@ pip install -r requirements.txt
 
 ### 2. 啟動視覺化網頁查詢工作台 (Web Console)
 ```bash
-python app.py
+py -3.12 app.py
 ```
-啟動後於瀏覽器開啟 **`http://localhost:8000`** 即可：
-- 🔍 **端點目錄檢視**：瀏覽全市場 368 個 OpenAPI 端點中文名稱與規格。
+啟動後於瀏覽器開啟 **`http://localhost:8888`** 即可：
+- 🔍 **端點目錄檢視**：瀏覽全市場 OpenAPI（TWSE / TPEx / TAIFEX / TDCC）端點中文名稱與規格。
 - 📊 **個股/數據互動檢視**：以表格檢視 Parquet 數據並一鍵匯出 CSV。
 - ⚡ **DuckDB SQL 工作台**：直接撰寫標準 SQL，零拷貝極速查詢 Parquet 分區數據。
 
-### 3. 測試 TWSE/TPEx 採集 (煙霧測試)
+### 3. 測試 TWSE/TPEx/TAIFEX 採集 (煙霧測試)
 ```bash
-# 限制僅擷取前 3 個端點進行快速驗證
-python scripts/fetch_twse_tpex.py --limit 3
+# 限制僅擷取每個來源前 3 個端點進行快速驗證
+py -3.12 scripts/fetch_twse_tpex.py --limit 3
+
+# 僅擷取期交所 (TAIFEX) 全端點
+py -3.12 scripts/fetch_twse_tpex.py --sources taifex
 ```
+
+### 4. Windows 本機排程設定
+本專案已提供排程批次檔與 Windows 工作排程器任務：
+- `scripts/run_daily_ingest.bat`：週一至週五 `16:30` 與 `21:30` 執行 `TWSE / TPEx / TAIFEX` 每日採集（內建 SHA256 內容去重，無異動不覆蓋；日誌寫入 `logs/`）。
+- `scripts/run_weekly_tdcc.bat`：每週五 `21:40` 與週六 `09:30` 執行 `TDCC` 集保股權分散與新股交付日程採集。
+- `scripts/run_archive_backup.bat`：每年 `1/1 03:30` 打包前一年度資料與 SHA256 校驗檔至 `archives/`（若有設定 R2/S3 環境變數則同步上傳）。
 
 ### 4. 測試 TDCC 集保戶股權分散表
 ```bash
