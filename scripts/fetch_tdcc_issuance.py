@@ -52,7 +52,7 @@ class TDCCIssuanceHarvester:
 
     def _init_session(self) -> str:
         req = urllib.request.Request(TDCC_URL, headers={"User-Agent": USER_AGENT})
-        with self.opener.open(req) as resp:
+        with self.opener.open(req, timeout=30) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
         match = re.search(r'name=["\']SYNCHRONIZER_TOKEN["\']\s+value=["\']([^"\']+)["\']', html)
         return match.group(1) if match else ""
@@ -82,7 +82,7 @@ class TDCCIssuanceHarvester:
             }
         )
         try:
-            with self.opener.open(post_req) as post_resp:
+            with self.opener.open(post_req, timeout=30) as post_resp:
                 post_html = post_resp.read().decode("utf-8", errors="ignore")
         except Exception as e:
             logging.warning(f"Error querying TDCC for date {date_str}: {e}")

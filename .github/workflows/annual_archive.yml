@@ -33,13 +33,19 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Determine Archive Year
+        env:
+          INPUT_YEAR: ${{ github.event.inputs.target_year }}
         run: |
-          if [ -n "${{ github.event.inputs.target_year }}" ]; then
-            YEAR="${{ github.event.inputs.target_year }}"
+          if [ -n "$INPUT_YEAR" ]; then
+            if [[ ! "$INPUT_YEAR" =~ ^[0-9]{4}$ ]]; then
+              echo "Invalid target_year parameter: $INPUT_YEAR"
+              exit 1
+            fi
+            YEAR="$INPUT_YEAR"
           else
             YEAR=$(date -d "last year" +%Y 2>/dev/null || date -v-1y +%Y)
           fi
-          echo "ARCHIVE_YEAR=$YEAR" >> $GITHUB_ENV
+          echo "ARCHIVE_YEAR=$YEAR" >> "$GITHUB_ENV"
           echo "Target archive year: $YEAR"
 
       - name: Create Tarball & Upload S3/R2
@@ -52,7 +58,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ secrets.AWS_REGION }}
           S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
-        run: python scripts/archive_storage.py --year "${{ env.ARCHIVE_YEAR }}"
+        run: python scripts/archive_storage.py --year "$ARCHIVE_YEAR"
 
       - name: Release Archive Asset to GitHub Releases
         uses: softprops/action-gh-release@v2
@@ -62,7 +68,7 @@ jobs:
           name: Taiwan Stock Archive ${{ env.ARCHIVE_YEAR }}
           body: |
             Automated full dataset archive for year ${{ env.ARCHIVE_YEAR }}.
-            Includes all TWSE, TPEx daily parquet snapshots, and TDCC weekly shareholder distribution.
+            Includes all TWSE, TPEx, TAIFEX daily parquet snapshots, and TDCC weekly datasets.
           files: |
             taiwan_stock_${{ env.ARCHIVE_YEAR }}.tar.gz
             taiwan_stock_${{ env.ARCHIVE_YEAR }}.tar.gz.sha256
@@ -71,8 +77,7 @@ jobs:
         run: |
           git config --local user.name "datalake-bot"
           git config --local user.email "bot@users.noreply.github.com"
-          
-          # 檢查壓縮檔是否存在，作為刪除保護屏障
+
           if [ ! -f "taiwan_stock_${ARCHIVE_YEAR}.tar.gz" ]; then
             echo "Archive file not found. Aborting prune to prevent accidental data loss."
             exit 1
@@ -80,7 +85,7 @@ jobs:
 
           find data/ -type d -name "${ARCHIVE_YEAR}" -exec git rm -rf {} + 2>/dev/null || true
           git rm -rf "manifests/${ARCHIVE_YEAR}" 2>/dev/null || true
-          
+
           if git diff --staged --quiet; then
             echo "No directories pruned."
           else
@@ -88,4 +93,3 @@ jobs:
             git pull --rebase origin main || true
             git push
           fi
-

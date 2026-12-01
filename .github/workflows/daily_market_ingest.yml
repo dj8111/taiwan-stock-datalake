@@ -43,16 +43,34 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run Market Data Ingestion
+        env:
+          INPUT_SOURCES: ${{ github.event.inputs.sources }}
+          INPUT_DATE: ${{ github.event.inputs.target_date }}
+          INPUT_LIMIT: ${{ github.event.inputs.limit }}
         run: |
-          CMD="python scripts/fetch_twse_tpex.py --sources '${{ github.event.inputs.sources || 'twse,tpex,taifex' }}'"
-          if [ -n "${{ github.event.inputs.target_date }}" ]; then
-            CMD="$CMD --date ${{ github.event.inputs.target_date }}"
+          sources="${INPUT_SOURCES:-twse,tpex,taifex}"
+          if [[ ! "$sources" =~ ^[a-zA-Z,]+$ ]]; then
+            echo "Invalid sources parameter: $sources"
+            exit 1
           fi
-          if [ -n "${{ github.event.inputs.limit }}" ]; then
-            CMD="$CMD --limit ${{ github.event.inputs.limit }}"
+
+          args=(--sources "$sources")
+          if [ -n "$INPUT_DATE" ]; then
+            if [[ ! "$INPUT_DATE" =~ ^[0-9]{8}$ ]]; then
+              echo "Invalid target_date parameter: $INPUT_DATE"
+              exit 1
+            fi
+            args+=(--date "$INPUT_DATE")
           fi
-          echo "Executing: $CMD"
-          eval $CMD
+          if [ -n "$INPUT_LIMIT" ]; then
+            if [[ ! "$INPUT_LIMIT" =~ ^[0-9]+$ ]]; then
+              echo "Invalid limit parameter: $INPUT_LIMIT"
+              exit 1
+            fi
+            args+=(--limit "$INPUT_LIMIT")
+          fi
+
+          python scripts/fetch_twse_tpex.py "${args[@]}"
 
       - name: Run TDCC Share Issuance Schedule Ingestion (Option B)
         run: |

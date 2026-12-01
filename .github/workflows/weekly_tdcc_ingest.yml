@@ -35,13 +35,14 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run TDCC Share Distribution Ingestion
+        env:
+          INPUT_FORCE: ${{ github.event.inputs.force }}
         run: |
-          CMD="python scripts/fetch_tdcc.py"
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
-            CMD="$CMD --force"
+          args=()
+          if [ "$INPUT_FORCE" = "true" ]; then
+            args+=(--force)
           fi
-          echo "Executing: $CMD"
-          eval $CMD
+          python scripts/fetch_tdcc.py "${args[@]}"
 
       - name: Run TDCC Share Issuance Schedule Ingestion (Option B)
         run: |
@@ -59,4 +60,3 @@ jobs:
             git pull --rebase origin main || true
             git push
           fi
-

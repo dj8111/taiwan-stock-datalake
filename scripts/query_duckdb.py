@@ -16,7 +16,7 @@ def run_sample_query(stock_code: str = "2330"):
     
     # 支援使用 glob pattern 跨日期甚至跨年度查詢
     # union_by_name=True 能優雅抵禦 TWSE/TPEx 的 Schema Drift
-    sql = f"""
+    sql = """
     SELECT 
         collected_date AS 日期,
         Code AS 股票代號,
@@ -25,13 +25,13 @@ def run_sample_query(stock_code: str = "2330"):
         Change AS 漲跌,
         TradeVolume AS 成交量
     FROM read_parquet('data/twse/exchangeReport_STOCK_DAY_ALL/*/*.parquet', union_by_name=True)
-    WHERE Code = '{stock_code}'
+    WHERE Code = ?
     ORDER BY collected_date DESC
     LIMIT 10;
     """
     
     try:
-        df = con.execute(sql).df()
+        df = con.execute(sql, [stock_code]).df()
         if df.empty:
             print("查無資料（可能尚未抓取該檔股票或檔案尚未生成）。")
         else:

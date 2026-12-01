@@ -77,6 +77,8 @@ taiwan-stock-datalake/
 │   └── query_duckdb.py                # DuckDB 跨日查詢與 MCP 範例
 ├── web/
 │   └── index.html                     # 數據湖查詢工作台前端 (Tailwind + Chart.js)
+├── datalake_core.py                   # 共用 DuckDB + GitHub 遠端/本機 Parquet 查詢核心
+├── mcp_server.py                      # MCP Server (stdio / HTTP)，供 AI 串接查詢
 ├── app.py                             # 輕量本機 Web API 伺服器 (DuckDB 即時查詢)
 ├── requirements.txt
 ├── .gitignore
@@ -123,10 +125,51 @@ python scripts/fetch_tdcc.py
 python scripts/fetch_tdcc.py
 ```
 
-### 4. 驗證 DuckDB 查詢
+### 5. 驗證 DuckDB 查詢
 ```bash
-python scripts/query_duckdb.py 2330
+py -3.12 scripts/query_duckdb.py 2330
 ```
+
+---
+
+## MCP Server 串接與 GitHub 資料查詢指南
+
+本專案提供標準 **Model Context Protocol (MCP)** 伺服器 [mcp_server.py](mcp_server.py)，可讓 Claude Desktop、Antigravity、Cursor、VS Code 等 AI 客戶端直接查詢 **GitHub 雲端數據湖** 與本機 Parquet 分區。
+
+### 1. 提供工具一覽
+- `get_datalake_status`：檢視 GitHub 儲存庫、各市場（`twse` / `tpex` / `taifex` / `tdcc`）最新抓取日期與本機快取狀態。
+- `search_endpoints`：以中文關鍵字或 slug 搜尋全市場 500+ 端點。
+- `list_available_dates`：列出指定端點在本機與 GitHub 上實際擁有的 `YYYYMMDD` 日期。
+- `get_endpoint_schema`：查看端點欄位名稱、型別與資料筆數。
+- `query_endpoint`：依日期、欄位關鍵字、排序與筆數上限直接查詢資料（支援 `prefer_github=True` 直連 GitHub 最新檔並自動快取至 `.cache/parquet/`）。
+- `run_sql`：執行唯讀 DuckDB SQL（支援 `preload_endpoints=["twse/exchangeReport_STOCK_DAY_ALL", "taifex/DailyMarketReportFut"]` 自動從 GitHub 載入並建立 `twse__exchangeReport_STOCK_DAY_ALL` 等暫存檢視表供 JOIN 分析）。
+
+### 2. MCP 客戶端設定範例 (`mcp_config.json` / `claude_desktop_config.json`)
+
+**模式 A：優先查詢 GitHub 雲端抓取的最新資料（推薦）**
+```json
+{
+  "mcpServers": {
+    "taiwan-stock-datalake": {
+      "command": "py",
+      "args": [
+        "-3.12",
+        "c:\\001_Dev\\004_證券OpenAPI\\mcp_server.py",
+        "--prefer-github"
+      ],
+      "env": {
+        "DATALAKE_GITHUB_REPO": "dj8111/taiwan-stock-datalake",
+        "DATALAKE_GITHUB_BRANCH": "main"
+      }
+    }
+  }
+}
+```
+
+**模式 B：本機優先、無資料時自動改抓 GitHub**
+將上方 `args` 中的 `"--prefer-github"` 移除即可（預設先查本機 `data/`，若查詢的日期或端點僅存在於 GitHub，會自動從 GitHub 下載並快取）。
+
+> 若為私人儲存庫或頻繁查詢（超過未登入 GitHub API 每小時 60 次限制），可在 `env` 加入 `"GITHUB_TOKEN": "ghp_你的Token"`。
 
 ---
 

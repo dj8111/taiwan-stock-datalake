@@ -98,36 +98,40 @@ def get_endpoints(spec_url: str):
 def safe_fetch(url: str, headers: dict = None, retries: int = 3, retry_delay: float = 2.0):
     """
     附帶指數退避 (Exponential Backoff) 的安全 HTTP GET 請求。
-    針對 429 (Rate Limit) 與短暫 5xx 錯誤自動重試，並防範非 JSON 回應。
+    回傳 (data, had_error)，區分空回應與網路/HTTP 異常。
     """
     req_headers = headers or HEADERS
+    had_error = False
     for attempt in range(1, retries + 1):
         try:
             resp = requests.get(url, headers=req_headers, timeout=40)
             if resp.status_code == 200:
                 if not resp.text or not resp.text.strip():
-                    return None
+                    return None, False
                 try:
-                    return resp.json()
+                    return resp.json(), False
                 except ValueError:
                     logging.debug(f"Non-JSON response from {url} (Content-Type: {resp.headers.get('Content-Type')})")
-                    return None
+                    return None, True
             elif resp.status_code in [404, 204]:
-                return None
+                return None, False
             elif resp.status_code == 429:
+                had_error = True
                 sleep_sec = 10 * attempt
                 logging.warning(f"Rate limited (429) on {url}. Sleeping {sleep_sec}s before retry {attempt}/{retries}")
                 time.sleep(sleep_sec)
             elif resp.status_code in [500, 502, 503, 504]:
+                had_error = True
                 time.sleep(retry_delay * attempt)
             else:
                 logging.debug(f"HTTP {resp.status_code} for {url}")
-                return None
+                return None, True
         except requests.exceptions.RequestException as e:
+            had_error = True
             if attempt == retries:
                 logging.warning(f"Fetch failed after {retries} retries for {url}: {e}")
             time.sleep(retry_delay * attempt)
-    return None
+    return None, had_error
 
 def normalize_payload(data):
     """
@@ -297,9 +301,10 @@ def run(target_date: str = None, sources_to_run: list = None, limit_endpoints: i
             full_url = f"{info['base_url']}/{path.lstrip('/')}"
             logging.info(f"[{idx}/{len(endpoints_meta)}] Fetching {src}: {summary} ({slug})...")
 
-            data = safe_fetch(full_url, headers=src_headers)
+            data, err1 = safe_fetch(full_url, headers=src_headers)
+            err2 = False
             if not data:
-                data = safe_fetch(f"{full_url}?date={today_str}&response=json", headers=src_headers)
+                data, err2 = safe_fetch(f"{full_url}?date={today_str}&response=json", headers=src_headers)
 
             df = normalize_payload(data)
             if df is not None and not df.empty:
@@ -315,6 +320,9 @@ def run(target_date: str = None, sources_to_run: list = None, limit_endpoints: i
                     hash_map[hash_key] = current_hash
                     stats["results"][src]["saved"] += 1
                     logging.info(f"  [OK] Saved {summary} ({len(df)} rows, SHA256: {current_hash[:8]}) -> {out_file}")
+            elif err1 and err2:
+                stats["results"][src]["failed"] += 1
+                logging.warning(f"  [FAIL] Request error for {summary}")
             else:
                 stats["results"][src]["empty_or_skipped"] += 1
                 logging.info(f"  [SKIP] No data returned for {summary}")
@@ -335,6 +343,11 @@ def run(target_date: str = None, sources_to_run: list = None, limit_endpoints: i
         json.dump(stats, f, indent=2, ensure_ascii=False)
 
     logging.info(f"=== Completed Ingestion for {today_str}. Manifest saved to {manifest_path} ===")
+    valid_sources = [s for s in sources_to_run if s in SOURCES]
+    if valid_sources and all(stats["results"].get(s, {}).get("total_endpoints", 0) == 0 for s in valid_sources):
+        logging.error("All requested sources returned 0 endpoints from Swagger spec.")
+        return False
+    return True
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="TWSE/TPEx/TAIFEX OpenAPI Data Ingest")
@@ -346,4 +359,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     sources = [s.strip() for s in args.sources.split(",") if s.strip()]
-    run(target_date=args.date, sources_to_run=sources, limit_endpoints=args.limit, sleep_interval=args.sleep, force=args.force)
+    ok = run(target_date=args.date, sources_to_run=sources, limit_endpoints=args.limit, sleep_interval=args.sleep, force=args.force)
+    sys.exit(0 if ok else 1)
