@@ -2681,88 +2681,88 @@
       "description": "鉅額交易逐筆撮合之組合式委託成交"
     },
     "BlockTradeNegotiation": {
-      "name": "期貨市場鉅額交易議價申報成交",
+      "name": "鉅額交易議價申報成交",
       "path": "/BlockTradeNegotiation",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場鉅額交易議價申報成交"
+      "description": "鉅額交易議價申報成交"
     },
     "BlockTrade": {
-      "name": "期貨市場鉅額交易各商品成交資訊",
+      "name": "鉅額交易各商品成交資訊",
       "path": "/BlockTrade",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場鉅額交易各商品成交資訊"
+      "description": "鉅額交易各商品成交資訊"
     },
     "MarketDataOfMajorInstitutionalTradersGeneralBytheDate": {
-      "name": "期貨市場三大法人-總表-依日期",
+      "name": "三大法人-總表-依日期",
       "path": "/MarketDataOfMajorInstitutionalTradersGeneralBytheDate",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-總表-依日期"
+      "description": "三大法人-總表-依日期"
     },
     "MarketDataOfMajorInstitutionalTradersGeneralBytheWeek": {
-      "name": "期貨市場三大法人-總表-依週別",
+      "name": "三大法人-總表-依週別",
       "path": "/MarketDataOfMajorInstitutionalTradersGeneralBytheWeek",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-總表-依週別"
+      "description": "三大法人-總表-依週別"
     },
     "MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheDate": {
-      "name": "期貨市場三大法人-區分期貨與選擇權二類-依日期",
+      "name": "三大法人-區分期貨與選擇權二類-依日期",
       "path": "/MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheDate",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-區分期貨與選擇權二類-依日期"
+      "description": "三大法人-區分期貨與選擇權二類-依日期"
     },
     "MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheWeek": {
-      "name": "期貨市場三大法人-區分期貨與選擇權二類-依週別",
+      "name": "三大法人-區分期貨與選擇權二類-依週別",
       "path": "/MarketDataOfMajorInstitutionalTradersDividedByFuturesAndOptionsBytheWeek",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-區分期貨與選擇權二類-依週別"
+      "description": "三大法人-區分期貨與選擇權二類-依週別"
     },
     "MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate": {
-      "name": "期貨市場三大法人-區分各期貨契約-依日期",
+      "name": "三大法人-區分各期貨契約-依日期",
       "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheDate",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-區分各期貨契約-依日期"
+      "description": "三大法人-區分各期貨契約-依日期"
     },
     "MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheWeek": {
-      "name": "期貨市場三大法人-區分各期貨契約-依週別",
+      "name": "三大法人-區分各期貨契約-依週別",
       "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfFuturesContractsBytheWeek",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-區分各期貨契約-依週別"
+      "description": "三大法人-區分各期貨契約-依週別"
     },
     "MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheDate": {
-      "name": "期貨市場三大法人-區分各選擇權契約-依日期",
+      "name": "三大法人-區分各選擇權契約-依日期",
       "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheDate",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-區分各選擇權契約-依日期"
+      "description": "三大法人-區分各選擇權契約-依日期"
     },
     "MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheWeek": {
-      "name": "期貨市場三大法人-區分各選擇權契約-依週別",
+      "name": "三大法人-區分各選擇權契約-依週別",
       "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfOptionsContractsBytheWeek",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-區分各選擇權契約-依週別"
+      "description": "三大法人-區分各選擇權契約-依週別"
     },
     "MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheDate": {
-      "name": "期貨市場三大法人-選擇權買賣權分計-依日期",
+      "name": "三大法人-選擇權買賣權分計-依日期",
       "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheDate",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-選擇權買賣權分計-依日期"
+      "description": "三大法人-選擇權買賣權分計-依日期"
     },
     "MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheWeek": {
-      "name": "期貨市場三大法人-選擇權買賣權分計-依週別",
+      "name": "三大法人-選擇權買賣權分計-依週別",
       "path": "/MarketDataOfMajorInstitutionalTradersDetailsOfCallsAndPutsBytheWeek",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場三大法人-選擇權買賣權分計-依週別"
+      "description": "三大法人-選擇權買賣權分計-依週別"
     },
     "OpenInterestOfLargeTradersFutures": {
       "name": "期貨大額交易人未沖銷部位資料",
@@ -2807,11 +2807,11 @@
       "description": "期交所期貨暨選擇權商品相關費用表"
     },
     "FinalSettlementPrice": {
-      "name": "期貨商品最後結算價",
+      "name": "最後結算價",
       "path": "/FinalSettlementPrice",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨商品最後結算價"
+      "description": "最後結算價"
     },
     "SettledPositionsOfContractsOnExpirationDate": {
       "name": "到期契約履約交割",
@@ -2821,11 +2821,11 @@
       "description": "到期契約履約交割"
     },
     "IndexFuturesAndOptionsMargining": {
-      "name": "期貨保證金一覽表-股價指數類",
+      "name": "保證金一覽表-股價指數類",
       "path": "/IndexFuturesAndOptionsMargining",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨保證金一覽表-股價指數類"
+      "description": "保證金一覽表-股價指數類"
     },
     "InterestRateFuturesMargining": {
       "name": "保證金一覽表-利率類",
@@ -2835,46 +2835,46 @@
       "description": "保證金一覽表-利率類"
     },
     "GoldFuturesAndOptionsMargining": {
-      "name": "期貨保證金一覽表-商品類",
+      "name": "保證金一覽表-商品類",
       "path": "/GoldFuturesAndOptionsMargining",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨保證金一覽表-商品類"
+      "description": "保證金一覽表-商品類"
     },
     "SingleStockFuturesMargining": {
-      "name": "期貨保證金一覽表-股票類",
+      "name": "保證金一覽表-股票類",
       "path": "/SingleStockFuturesMargining",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨保證金一覽表-股票類"
+      "description": "保證金一覽表-股票類"
     },
     "SingleStockFuturesETFMargining": {
-      "name": "期貨保證金一覽表-股票類(ETF)",
+      "name": "保證金一覽表-股票類(ETF)",
       "path": "/SingleStockFuturesETFMargining",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨保證金一覽表-股票類(ETF)"
+      "description": "保證金一覽表-股票類(ETF)"
     },
     "AcceptableCollateralGovernmentBonds": {
-      "name": "期貨市場有價證券保證金之可抵繳標的-公債",
+      "name": "有價證券保證金之可抵繳標的-公債",
       "path": "/AcceptableCollateralGovernmentBonds",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場有價證券保證金之可抵繳標的-公債"
+      "description": "有價證券保證金之可抵繳標的-公債"
     },
     "AcceptableCollateralInternationalBonds": {
-      "name": "期貨市場有價證券保證金之可抵繳標的-國際債",
+      "name": "有價證券保證金之可抵繳標的-國際債",
       "path": "/AcceptableCollateralInternationalBonds",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場有價證券保證金之可抵繳標的-國際債"
+      "description": "有價證券保證金之可抵繳標的-國際債"
     },
     "AcceptableCollateralStock": {
-      "name": "期貨市場有價證券保證金之可抵繳標的-股票(含ETF)",
+      "name": "有價證券保證金之可抵繳標的-股票(含ETF)",
       "path": "/AcceptableCollateralStock",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "期貨市場有價證券保證金之可抵繳標的-股票(含ETF)"
+      "description": "有價證券保證金之可抵繳標的-股票(含ETF)"
     },
     "NetValuePerShareStatement": {
       "name": "期貨商每股淨值明細表",
@@ -3437,11 +3437,11 @@
       "description": "保證金一覽表-匯率類"
     },
     "AcceptableCollateralLogStock": {
-      "name": "有價證券保證金之可抵繳標的增刪紀錄(股票類含ETF)",
+      "name": "有價證券保證金之可抵繳標的增刪紀錄",
       "path": "/AcceptableCollateralLogStock",
       "source": "taifex",
       "source_name": "臺灣期貨交易所",
-      "description": "有價證券保證金之可抵繳標的增刪紀錄(股票類含ETF)"
+      "description": "有價證券保證金之可抵繳標的增刪紀錄"
     },
     "va01": {
       "name": "每日股價指數類選擇權未平倉量增減",
