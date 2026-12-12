@@ -1,25 +1,25 @@
 {
   "date": "20261212",
-  "executed_at": "2026-12-12T09:43:56.016929+08:00",
+  "executed_at": "2026-12-12T14:40:30.752787+08:00",
   "results": {
     "twse": {
       "total_endpoints": 143,
-      "saved": 143,
-      "unchanged": 0,
+      "saved": 0,
+      "unchanged": 143,
       "empty_or_skipped": 0,
       "failed": 0
     },
     "tpex": {
-      "total_endpoints": 0,
-      "saved": 0,
+      "total_endpoints": 225,
+      "saved": 223,
       "unchanged": 0,
-      "empty_or_skipped": 0,
+      "empty_or_skipped": 2,
       "failed": 0
     },
     "taifex": {
       "total_endpoints": 135,
-      "saved": 135,
-      "unchanged": 0,
+      "saved": 1,
+      "unchanged": 134,
       "empty_or_skipped": 0,
       "failed": 0
     }
