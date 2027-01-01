@@ -1,0 +1,27 @@
+{
+  "date": "20270102",
+  "executed_at": "2027-01-02T00:51:55.276145+08:00",
+  "results": {
+    "twse": {
+      "total_endpoints": 143,
+      "saved": 141,
+      "unchanged": 0,
+      "empty_or_skipped": 2,
+      "failed": 0
+    },
+    "tpex": {
+      "total_endpoints": 0,
+      "saved": 0,
+      "unchanged": 0,
+      "empty_or_skipped": 0,
+      "failed": 0
+    },
+    "taifex": {
+      "total_endpoints": 0,
+      "saved": 0,
+      "unchanged": 0,
+      "empty_or_skipped": 0,
+      "failed": 0
+    }
+  }
+}
